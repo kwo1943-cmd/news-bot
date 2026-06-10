@@ -1,67 +1,80 @@
-# 新聞收集系統 - 環境搭建指南
+# 🗞️ 新聞收集系統 - Railway 雲端部署指南
 
-## 🎯 架構總覽
+## 🎯 系統架構
 
 ```
-[RSS來源 x10] → [n8n 定時抓取] → [AI篩選(Gemini)] → [Telegram推送]
+[RSS來源 x20 (10大類別)] → [n8n 定時抓取 07:30] → [MiniMax-M3 AI 篩選摘要] → [Telegram 推播]
 ```
 
 ---
 
-## 📦 第一步：部署 n8n (二選一)
+## 🚀 Railway 部署步驟（約 5 分鐘）
 
-### 方案 A：Railway 雲端部署（✅ 推薦，24/7 運行）
+### ⚠️ 先設定環境變數再部署！
 
-1. 到 https://railway.app 用 GitHub 帳號註冊
-2. 點擊 **New Project** → **Deploy from GitHub Repo**
-3. 選擇含有 `docker-compose.yml` 的專案
-4. 在 Railway Dashboard → Variables 中設定以下環境變數：
-   - `N8N_ENCRYPTION_KEY`（隨機32字元）
-   - `GEMINI_API_KEY`
-5. 點擊 Deploy，等待 2-3 分鐘
-6. 取得你的 n8n 網址：`https://你的專案名.up.railway.app`
+進入 Railway Dashboard → 你的 `news-bot` 專案 → **Variables** 分頁，添加以下變數：
 
-### 方案 B：本地測試（開發用）
+| 變數名稱 | 值 | 說明 |
+|---------|---|------|
+| `N8N_ENCRYPTION_KEY` | `newsdaily2026encryptionkey123` | n8n 資料加密金鑰 |
+| `N8N_HOST` | （Railway 自動產生網址） | 部署後 Railway 給的網址 |
+| `N8N_PROTOCOL` | `https` | **必須設為 https** |
+| `N8N_BASIC_AUTH_PASSWORD` | `newsdaily2026` | n8n 登入密碼 |
+| `MINIMAX_API_KEY` | `sk-api-anBSpU0G9z0YOqMre3ao75GMyNaInG1ZxxH_D-vBICofXjdi502BtvQON1057rWwO71DNieUZQaGGfmdDUBDHlOVy7zLYHtbZ3Rqh4elWDFULY0BcLHvxzs` | MiniMax API 金鑰 |
+| `TELEGRAM_BOT_TOKEN` | `8953134828:AAFrKEqTi2pSVQ_FxxPqk5DfINxVIi6kb3o` | Telegram Bot Token |
+| `TELEGRAM_CHAT_ID` | `6215937428` | Telegram Chat ID |
+
+### 第一步：GitHub 自動部署
+
+Railway 會在偵測到 push 後自動部署。建置約 3-5 分鐘。
+
+### 第二步：登入 n8n
+
+部署成功後，Railway 提供公開網址（如 `news-bot-production.up.railway.app`）：
+
+```
+https://你的網址.up.railway.app
+```
+
+登入帳密：
+- 用戶名：`admin`
+- 密碼：`newsdaily2026`
+
+### 第三步：匯入工作流
+
+1. n8n 右上角 **Settings** → **Import**
+2. 上傳本機的 `n8n/news-daily-workflow.json`
+3. 看到 25 個節點的工作流
+4. 點擊右上角 **Activate** 啟動排程
+
+### 第四步：手動測試
+
+點擊 **Execute Workflow** 手動執行，檢查 Telegram 收到日報。
+
+> ⚠️ Telegram Bot：先在 Telegram 搜尋你的 Bot 並發送 `/start`，否則 Bot 無法主動傳訊息給你。
+
+---
+
+## 📡 10 大 RSS 類別（共 20 個來源）
+
+| 類別 | RSS 來源 |
+|------|---------|
+| 🤖 AI/科技 | The Verge, MIT Technology Review |
+| 🎮 遊戲 | IGN, Polygon |
+| 🏀 NBA | ESPN NBA, Bleacher Report |
+| 🇭🇰 香港 | 明報, 香港01 |
+| 🌍 國際 | BBC News, Reuters |
+| 🖨️ 3D打印 | All3DP, 3DPrint.com |
+| ✈️ 旅遊 | Lonely Planet, Travel + Leisure |
+| 🍜 內地飲食 | 大眾點評, 美食天下 |
+| 😄 趣聞 | Reddit r/interesting, Bored Panda |
+| 🧸 玩具 | The Toy Insider, Toy News |
+
+---
+
+## 🔧 本地測試（可選）
 
 ```powershell
-# 直接執行 n8n（會自動下載）
-npx n8n start
-
-# 打開瀏覽器訪問 http://localhost:5678
+docker compose -f n8n/docker-compose.yml up -d
+# 打開 http://localhost:5678
 ```
-
-> ⚠️ 本地模式需要電腦 24 小時開機，僅建議測試用。
-
----
-
-## 🔑 第二步：申請 Gemini API Key（免費）
-
-1. 前往 https://aistudio.google.com/apikey
-2. 登入 Google 帳號
-3. 點擊 **Create API Key**
-4. 複製金鑰，貼入 `.env` 中的 `GEMINI_API_KEY`
-
-> Gemini Flash 每日免費額度：1,500 次請求，日報只需 1 次，完全免費。
-
----
-
-## 🤖 第三步：建立 Telegram Bot
-
-1. 在 Telegram 搜尋 `@BotFather`
-2. 發送 `/newbot`，依指示設定名稱
-3. 取得 **Bot Token**，貼入 `.env`
-4. 搜尋你的 Bot 並發送 `/start`
-5. 在瀏覽器輸入以下網址取得 Chat ID：
-   ```
-   https://api.telegram.org/bot<你的Token>/getUpdates
-   ```
-6. 將回傳的 `chat.id` 貼入 `.env` 中的 `TELEGRAM_CHAT_ID`
-
----
-
-## 📋 下一步
-
-環境搭建完成後，繼續：
-- 第二階段：配置 10 大 RSS 數據源
-- 第三階段：匯入 n8n 工作流模板
-- 第四階段：測試並上線

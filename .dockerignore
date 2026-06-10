@@ -1,0 +1,9 @@
+# 不要將敏感檔案複製進 Docker 映像
+.env
+.git
+.gitignore
+.gitattributes
+*.md
+*.png
+README.md
+node_modules
