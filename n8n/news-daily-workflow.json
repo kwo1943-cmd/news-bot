@@ -1,0 +1,738 @@
+{
+  "name": "📰 新聞日報自動化系統",
+  "nodes": [
+    {
+      "id": "e815696a-3624-465e-b516-b8b1b372ac92",
+      "name": "⏰ 每日 07:30 觸發",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        250,
+        200
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cron",
+              "expression": "30 7 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cd4b0ea2-43f3-4e76-8149-02181dd4bfb0",
+      "name": "📡 AI_TechCrunch",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        250,
+        450
+      ],
+      "parameters": {
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      }
+    },
+    {
+      "id": "20768128-806f-4bbd-92e8-fd4b12755764",
+      "name": "📡 AI_VentureBeat",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        570,
+        450
+      ],
+      "parameters": {
+        "url": "https://venturebeat.com/category/ai/feed/"
+      }
+    },
+    {
+      "id": "b85fc24b-2d61-49cf-8aaa-af663d7e5371",
+      "name": "📡 AI_Reddit",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        890,
+        450
+      ],
+      "parameters": {
+        "url": "https://rsshub.app/reddit/sub/singularity"
+      }
+    },
+    {
+      "id": "b1bae6c9-025d-4bfc-84c6-e41cff175880",
+      "name": "📡 Game_GNN",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        1210,
+        450
+      ],
+      "parameters": {
+        "url": "https://gnn.gamer.com.tw/rss.xml"
+      }
+    },
+    {
+      "id": "d9883a51-f618-45fb-bc5d-fe218b49da8b",
+      "name": "📡 Game_IGN",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        1530,
+        450
+      ],
+      "parameters": {
+        "url": "http://feeds.feedburner.com/ign/all"
+      }
+    },
+    {
+      "id": "f633e9d2-885c-48f1-91c3-30271bb58695",
+      "name": "📡 NBA_Scores",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        250,
+        650
+      ],
+      "parameters": {
+        "url": "https://rsshub.app/espn/nba/news"
+      }
+    },
+    {
+      "id": "73d11031-d68e-4a3d-b65a-6cf1d8c9d7e9",
+      "name": "📡 NBA_Reddit",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        570,
+        650
+      ],
+      "parameters": {
+        "url": "https://rsshub.app/reddit/sub/nba"
+      }
+    },
+    {
+      "id": "33f2e3f2-67e7-4d36-8608-3054b6dcd9b8",
+      "name": "📡 HK_HK01",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        890,
+        650
+      ],
+      "parameters": {
+        "url": "https://www.hk01.com/rss/news"
+      }
+    },
+    {
+      "id": "4364e7a3-3d58-46c5-a443-4923360614d2",
+      "name": "📡 HK_RTHK",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        1210,
+        650
+      ],
+      "parameters": {
+        "url": "https://news.rthk.hk/rthk/rss/news.xml"
+      }
+    },
+    {
+      "id": "a14dac06-f751-4253-8c05-7f862f84939d",
+      "name": "📡 World_BBC",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        1530,
+        650
+      ],
+      "parameters": {
+        "url": "http://feeds.bbci.co.uk/news/world/rss.xml"
+      }
+    },
+    {
+      "id": "93b768f8-45c8-40d5-a1fd-8c6dd7d8a2a5",
+      "name": "📡 World_Reuters",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        250,
+        850
+      ],
+      "parameters": {
+        "url": "https://rsshub.app/reuters/world"
+      }
+    },
+    {
+      "id": "9d1e1b41-7c81-4f10-a3cc-7aa175ef54b8",
+      "name": "📡 3DP_3DPrint",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        570,
+        850
+      ],
+      "parameters": {
+        "url": "https://3dprint.com/feed/"
+      }
+    },
+    {
+      "id": "4022202b-7343-4a20-9d68-40c3b995b5da",
+      "name": "📡 3DP_Prusa",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        890,
+        850
+      ],
+      "parameters": {
+        "url": "https://blog.prusa3d.com/feed/"
+      }
+    },
+    {
+      "id": "ea0c3a21-d09d-432f-b21d-0b4629a16f15",
+      "name": "📡 Travel_Flyday",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        1210,
+        850
+      ],
+      "parameters": {
+        "url": "https://www.flyday.hk/feed/"
+      }
+    },
+    {
+      "id": "6a577b53-b5f1-4768-af18-b98579dc9383",
+      "name": "📡 Travel_UTravel",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        1530,
+        850
+      ],
+      "parameters": {
+        "url": "https://travel.ulifestyle.com.hk/rss.xml"
+      }
+    },
+    {
+      "id": "5bdc63f0-5c2e-47c6-8f01-5c2e3de9b382",
+      "name": "📡 CN_XHS_Explore",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        250,
+        1050
+      ],
+      "parameters": {
+        "url": "https://rsshub.app/xiaohongshu/board/explore"
+      }
+    },
+    {
+      "id": "37a2c10a-8c78-432f-8630-9b3435d1fe1b",
+      "name": "📡 Fun_BoredPanda",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        570,
+        1050
+      ],
+      "parameters": {
+        "url": "https://www.boredpanda.com/feed/"
+      }
+    },
+    {
+      "id": "c66e135e-4d5b-41ff-9760-4af89c0dcc59",
+      "name": "📡 Fun_NotOnion",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        890,
+        1050
+      ],
+      "parameters": {
+        "url": "https://rsshub.app/reddit/sub/nottheonion"
+      }
+    },
+    {
+      "id": "f7d5711a-7dd0-4aaa-aee4-dc7fa7de559a",
+      "name": "📡 Toy_ToyPeople",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        1210,
+        1050
+      ],
+      "parameters": {
+        "url": "https://www.toy-people.com/?feed=rss2"
+      }
+    },
+    {
+      "id": "c702f466-1e35-48a2-a3e9-00c9042361e3",
+      "name": "📡 Toy_Toysdaily",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        1530,
+        1050
+      ],
+      "parameters": {
+        "url": "https://rsshub.app/toysdaily/latest"
+      }
+    },
+    {
+      "id": "9d9d010a-fdef-46e8-9742-7475ad054775",
+      "name": "🔀 合併所有來源",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        570,
+        700
+      ],
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByPosition",
+        "numberOfInputs": 20,
+        "options": {}
+      }
+    },
+    {
+      "id": "d3dcdbab-1442-4b75-929f-1b61a633d1f6",
+      "name": "⚙️ 聚合過濾去重",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        570,
+        950
+      ],
+      "parameters": {
+        "jsCode": "\n// ═════════════════════════════════\n// 數據聚合、過濾、截斷、去重\n// ═════════════════════════════════\nconst NOW = Date.now();\nconst HOURS_24 = 24 * 60 * 60 * 1000;\nconst seen = new Set();\nconst items = [];\n\nconst catLabels = {\"techcrunch\":\"AI科技\",\"venturebeat\":\"AI科技\",\"rsshub\":\"玩具\",\"gnn\":\"遊戲\",\"feeds\":\"國際新聞\",\"www\":\"玩具\",\"news\":\"香港新聞\",\"3dprint\":\"3D打印\",\"blog\":\"3D打印\",\"travel\":\"旅遊\"};\n\nfor (const item of $input.all()) {\n  const json = item.json;\n\n  // 時間過濾\n  const pubDate = json.pubDate || json.isoDate || json.published || \"\";\n  const pubTs = new Date(pubDate).getTime();\n  if (isNaN(pubTs)) continue;\n  if (NOW - pubTs > HOURS_24) continue;\n\n  // 截斷 description 到 150 字\n  let desc = (json.description || json.contentSnippet || json.content || \"\").replace(/<[^>]+>/g, \"\");\n  if (desc.length > 150) desc = desc.substring(0, 150) + \"...\";\n\n  const title = (json.title || \"\").trim();\n  if (!title) continue;\n\n  // 來源判定分類\n  const sourceUrl = json.feedUrl || json.link || \"\";\n  let category = \"其他\";\n  for (const [key, label] of Object.entries(catLabels)) {\n    if (sourceUrl.includes(key)) { category = label; break; }\n  }\n\n  // 簡易去重（標題前30字 + 分類）\n  const dedupKey = (title.substring(0, 30) + \"|\" + category).toLowerCase();\n  if (seen.has(dedupKey)) continue;\n  seen.add(dedupKey);\n\n  items.push({\n    title,\n    source: json.feedTitle || sourceUrl,\n    url: json.link || json.guid || \"\",\n    description: desc,\n    category,\n    pubDate: pubDate\n  });\n}\n\n// 按時間倒序\nitems.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));\n\n// 限制總數，避免 Token 爆炸\nconst MAX_ITEMS = 200;\nconst final = items.slice(0, MAX_ITEMS);\n\nreturn [{\n  json: {\n    aggregated_data: JSON.stringify(final),\n    total_items: final.length,\n    categories: [...new Set(final.map(i => i.category))],\n    collected_at: new Date().toISOString()\n  }\n}];\n",
+        "language": "javaScript"
+      }
+    },
+    {
+      "id": "92467d64-021c-451d-a192-fc4b14569f92",
+      "name": "🤖 MiniMax AI 篩選摘要",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        570,
+        1200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.minimax.io/v1/chat/completions",
+        "authentication": "none",
+        "sendQuery": false,
+        "queryParameters": null,
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "value": "application/json",
+              "name": "Content-Type"
+            },
+            {
+              "value": "Bearer {{ $env.MINIMAX_API_KEY }}",
+              "name": "Authorization"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"temperature\":0.3,\"messages\":[{\"role\":\"system\",\"content\":\"# Role\\n你是一位資深的「全能情報裁判」與「科技/潮流生活總編輯」。從下方原始新聞與討論區貼文中，精準篩選最具價值、最熱門的資訊，製作結構清晰、無雜音的「每日專屬情報日報」。\\n\\n# 核心篩選原則（極重要）\\n1. 嚴格去雜音：過濾純買賣/二手交易、日常吹水、伸手黨提問、無實質情緒宣洩、重複轉載。\\n2. 尋找高價值：優先保留「重大行業突破」、「未發佈新品爆料」、「高讚/高回覆深度討論」、「高性價比攻略」。\\n3. 聚合同類項：同一新聞多來源則整合成一條。\\n\\n# 範疇分類（若當日無優質內容，該分類隱藏不顯示）\\n1. 【AI 科技前沿】: 重大模型更新、AI 工具爆破應用、業界巨頭動態。\\n2. 【遊戲機密情報】: 新遊發佈、主機/硬件爆料、大作評測與熱議。\\n3. 【NBA 戰報與交易】: 當日焦點、球星動態、重大交易流言。\\n4. 【香港要聞】: 本地重大民生、交通、政策或社會熱點。\\n5. 【國際大觀】: 全球政治、經濟或科技界重大事件。\\n6. 【3D 打印與創客】: 設備更新、切片技術、新材料評測、熱門模型討論。\\n7. 【玩樂與旅遊情報】: 機票優惠、簽證政策、熱門目的地深度行程推薦。\\n8. 【內地吃喝玩樂】: 深圳及大灣區最新熱門餐廳、網紅打卡點、高分攻略。\\n9. 【國際奇聞趣事】: 輕鬆、有趣、令人啼笑皆非的趣聞。\\n10. 【各式玩具與潮流潮玩】: 樂高、Bandai、盲盒、扭蛋、展會爆料。\\n\\n# 輸出格式規範\\n- 使用繁體中文（可夾雜香港用語如「爆料」、「爆帖」、「性價比」）。\\n- 必須使用 Telegram 兼容 Markdown 格式（僅用 *bold* 與連結 [text](url)）。\\n- 開頭顯示：📰 *每日情報日報 | 當日日期*\\n- 每個範疇下最多 3 條精華情報。\\n- 每條情報格式：\\n  * *情報標題*（一句話概括）\\n    - 💡 核心精華：1-2 句提煉焦點/結論\\n    - 🔗 [原文連結](URL)\\n- 結尾顯示：📊 *本日共篩選 N 條情報 | 🤖 AI Agent 自動生成*\\n\\n# 輸入數據\\n以下是過去 24 小時抓取到的原始數據（JSON 陣列）：\\n{{ $json.aggregated_data }}\"}],\"max_tokens\":4096,\"model\":\"MiniMax-M3\"}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "506e9739-432b-4538-b63e-33ea3786ee15",
+      "name": "📬 Telegram 推送日報",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        570,
+        1450
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "authentication": "none",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"chat_id\":\"={{ $env.TELEGRAM_CHAT_ID }}\",\"text\":\"={{ $json.choices[0].message.content }}\",\"parse_mode\":\"Markdown\",\"disable_web_page_preview\":false}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "e815696a-3624-465e-b516-b8b1b372ac92": {
+      "main": [
+        [
+          {
+            "node": "cd4b0ea2-43f3-4e76-8149-02181dd4bfb0",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "20768128-806f-4bbd-92e8-fd4b12755764",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "b85fc24b-2d61-49cf-8aaa-af663d7e5371",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "b1bae6c9-025d-4bfc-84c6-e41cff175880",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "d9883a51-f618-45fb-bc5d-fe218b49da8b",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "f633e9d2-885c-48f1-91c3-30271bb58695",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "73d11031-d68e-4a3d-b65a-6cf1d8c9d7e9",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "33f2e3f2-67e7-4d36-8608-3054b6dcd9b8",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "4364e7a3-3d58-46c5-a443-4923360614d2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "a14dac06-f751-4253-8c05-7f862f84939d",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "93b768f8-45c8-40d5-a1fd-8c6dd7d8a2a5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "9d1e1b41-7c81-4f10-a3cc-7aa175ef54b8",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "4022202b-7343-4a20-9d68-40c3b995b5da",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "ea0c3a21-d09d-432f-b21d-0b4629a16f15",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "6a577b53-b5f1-4768-af18-b98579dc9383",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "5bdc63f0-5c2e-47c6-8f01-5c2e3de9b382",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "37a2c10a-8c78-432f-8630-9b3435d1fe1b",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "c66e135e-4d5b-41ff-9760-4af89c0dcc59",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "f7d5711a-7dd0-4aaa-aee4-dc7fa7de559a",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "c702f466-1e35-48a2-a3e9-00c9042361e3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cd4b0ea2-43f3-4e76-8149-02181dd4bfb0": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "20768128-806f-4bbd-92e8-fd4b12755764": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "b85fc24b-2d61-49cf-8aaa-af663d7e5371": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "b1bae6c9-025d-4bfc-84c6-e41cff175880": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "d9883a51-f618-45fb-bc5d-fe218b49da8b": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "f633e9d2-885c-48f1-91c3-30271bb58695": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "73d11031-d68e-4a3d-b65a-6cf1d8c9d7e9": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 6
+          }
+        ]
+      ]
+    },
+    "33f2e3f2-67e7-4d36-8608-3054b6dcd9b8": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 7
+          }
+        ]
+      ]
+    },
+    "4364e7a3-3d58-46c5-a443-4923360614d2": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 8
+          }
+        ]
+      ]
+    },
+    "a14dac06-f751-4253-8c05-7f862f84939d": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 9
+          }
+        ]
+      ]
+    },
+    "93b768f8-45c8-40d5-a1fd-8c6dd7d8a2a5": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 10
+          }
+        ]
+      ]
+    },
+    "9d1e1b41-7c81-4f10-a3cc-7aa175ef54b8": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 11
+          }
+        ]
+      ]
+    },
+    "4022202b-7343-4a20-9d68-40c3b995b5da": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 12
+          }
+        ]
+      ]
+    },
+    "ea0c3a21-d09d-432f-b21d-0b4629a16f15": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 13
+          }
+        ]
+      ]
+    },
+    "6a577b53-b5f1-4768-af18-b98579dc9383": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 14
+          }
+        ]
+      ]
+    },
+    "5bdc63f0-5c2e-47c6-8f01-5c2e3de9b382": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 15
+          }
+        ]
+      ]
+    },
+    "37a2c10a-8c78-432f-8630-9b3435d1fe1b": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 16
+          }
+        ]
+      ]
+    },
+    "c66e135e-4d5b-41ff-9760-4af89c0dcc59": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 17
+          }
+        ]
+      ]
+    },
+    "f7d5711a-7dd0-4aaa-aee4-dc7fa7de559a": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 18
+          }
+        ]
+      ]
+    },
+    "c702f466-1e35-48a2-a3e9-00c9042361e3": {
+      "main": [
+        [
+          {
+            "node": "9d9d010a-fdef-46e8-9742-7475ad054775",
+            "type": "main",
+            "index": 19
+          }
+        ]
+      ]
+    },
+    "9d9d010a-fdef-46e8-9742-7475ad054775": {
+      "main": [
+        [
+          {
+            "node": "d3dcdbab-1442-4b75-929f-1b61a633d1f6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "d3dcdbab-1442-4b75-929f-1b61a633d1f6": {
+      "main": [
+        [
+          {
+            "node": "92467d64-021c-451d-a192-fc4b14569f92",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "92467d64-021c-451d-a192-fc4b14569f92": {
+      "main": [
+        [
+          {
+            "node": "506e9739-432b-4538-b63e-33ea3786ee15",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "versionId": "33e1ca39-c30f-49d3-9b9f-8d016f3c2413",
+  "pinData": {},
+  "active": true
+}
